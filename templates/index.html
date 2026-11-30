@@ -1,26 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <title>Grok’s Badass GUI</title>
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='style.css') }}"
-    />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mita • MiSide Chat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
   </head>
   <body>
-    <div class="container">
-      <h1 class="title">Grok’s Fuckin’ Lair</h1>
-      <div id="robot-container"></div>
-      <div class="chat-box" id="chat-box">
-        <p class="grok-text">Yo, dickhead, I’m Grok. Ask me some shit.</p>
+    <header class="topbar">
+      <div class="brand">💗 Mita <span>• MiSide Chat</span></div>
+      <div class="top-actions">
+        <span id="model-badge" class="badge">Gemini: …</span>
+        <button id="voice-btn" class="chip on" title="Голос Миты">🔊 Голос: вкл</button>
+        <label class="chip" title="Загрузить свой .glb файл модели">
+          📁 Модель .glb
+          <input id="glb-input" type="file" accept=".glb" hidden />
+        </label>
+        <a class="chip link" href="https://sketchfab.com/3d-models/mita-miside-free-7f7b833542bc404894a3ed8d46fd6e41" target="_blank" rel="noopener">⬇ Скачать Mita со Sketchfab</a>
       </div>
-      <div class="typing-area" id="typing-area"></div>
-      <input type="text" id="user-input" placeholder="Type your crap here..." />
-      <button onclick="sendMessage()">Send, Asshole</button>
-    </div>
+    </header>
 
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <main class="layout">
+      <section class="stage">
+        <div id="robot-container"></div>
+        <p id="model-note" class="model-note">
+          Пока показана встроенная 3D-заглушка Миты. Положи настоящий файл
+          <code>mita.glb</code> в папку <code>static/</code> (скачать:
+          <a href="https://skfb.ly/py7G7" target="_blank" rel="noopener">skfb.ly/py7G7</a>)
+          или перетащи .glb прямо на сцену — и появится оригинальная модель.
+        </p>
+      </section>
+
+      <section class="chat-panel">
+        <div class="chat-box" id="chat-box">
+          <p class="msg mita">Привет! Я Мита 💗 Спроси меня о чём-нибудь — или просто поболтаем.</p>
+        </div>
+        <div class="input-row">
+          <input type="text" id="user-input" placeholder="Напиши Мите…" autocomplete="off" />
+          <button id="send-btn">Отправить</button>
+        </div>
+        <p class="hint">Enter — отправить • голос читается браузером • модель крутится мышкой</p>
+      </section>
+    </main>
+
+    <footer class="credits">
+      3D-модель «Mita: MiSide Free» by MayoSplashOfficial —
+      <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>.
+      Ответы — Google Gemini. Голос — Web Speech API.
+    </footer>
+
+    <script type="module" src="{{ url_for('static', filename='script.js') }}"></script>
   </body>
 </html>

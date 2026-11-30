@@ -1,4 +1,4 @@
-requests
-pyttsx3
 flask
-flask-cors
+requests
+# Optional: server-side voice (not needed — voice uses the browser's Web Speech API)
+# pyttsx3

@@ -72,3 +72,35 @@ MIT—do whatever the fuck you want, just don’t blame me if it breaks.
 
 ---
 
+
+---
+
+## Mita (MiSide) — актуальная версия
+
+Персонаж заменён на **Миту из MiSide** (тёмно-синие волосы, синяя кепка, красный свитер),
+голос — через Web Speech API браузера, вызовы Gemini идут напрямую из браузера
+(поэтому работает и в онлайн-превью), а `/ask` на сервере остаётся запасным путём.
+
+### Запуск
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp .env.example .env   # вписать GEMINI_API_KEY
+.venv/bin/python app.py
+```
+
+Открыть: http://127.0.0.1:5000
+
+### 3D-модель Mita
+
+Скачать **«Mita: MiSide Free»** by MayoSplashOfficial:
+https://skfb.ly/py7G7 (Sketchfab, нужен бесплатный аккаунт).
+
+Положить скачанный файл как `static/mita.glb` — страница подхватит его автоматически.
+Или перетащить `.glb` прямо на 3D-сцену / выбрать через кнопку «📁 Модель .glb».
+Без файла показывается встроенная процедурная 3D-заглушка Миты.
+
+Лицензия модели: CC Attribution-NonCommercial-NoDerivs 4.0
+(http://creativecommons.org/licenses/by-nc-nd/4.0/) — некоммерческое использование
+с указанием авторства, без производных работ.
