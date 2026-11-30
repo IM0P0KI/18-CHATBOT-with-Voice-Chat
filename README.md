@@ -104,3 +104,7 @@ https://skfb.ly/py7G7 (Sketchfab, нужен бесплатный аккаунт
 Лицензия модели: CC Attribution-NonCommercial-NoDerivs 4.0
 (http://creativecommons.org/licenses/by-nc-nd/4.0/) — некоммерческое использование
 с указанием авторства, без производных работ.
+
+Three.js r160 is vendored under `static/vendor/three/` so the preview does not
+need to load core rendering modules from a third-party CDN. Three.js is licensed
+under the MIT License; see `static/vendor/three/LICENSE`.
